@@ -42,7 +42,8 @@
 
 > ### 빌드 산출물 vs. 외부 입력
 > - **`build_android16.py` 가 만드는 것**: `super-android16.img`, `misc-clear.img`
-> - **외부에서 가져오는 것**: LineageOS 20 `boot.img`, LineageOS 23.2 GSI, **순정 백업(본인 기기)**, 4 GiB GPT
+> - **`build_gpt.py` 가 만드는 것**: `gpt-primary-4g.bin`, `gpt-secondary-4g.bin` (순정 GPT + 4 GiB 확장, CRC 자동 계산)
+> - **외부에서 가져오는 것**: LineageOS 20 `boot.img`, LineageOS 23.2 GSI, **순정 백업(본인 기기)**
 > - 아래에서 security/uboot/trust는 **안 건드리므로 복원 단계 없음** (순정 상태에서 시작해도 됨).
 
 ## 설치
