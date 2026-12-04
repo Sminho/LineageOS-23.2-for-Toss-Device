@@ -31,7 +31,7 @@
    python build_android16.py
    ```
 
-- 결과물: `output/super-android16.img` (4 GiB) = Android 16 system + Android 13 vendor/odm
+- 결과물: `output/super-android16.img` (4 GiB) = Android 16 system + Android 13 vendor/odm, 그리고 `output/misc-clear.img` (4 MiB zeros)
 - 필요 도구: `lpmake`, `lpunpack`, `debugfs`, `e2fsck`
 - 폴더를 바꾸고 싶으면 `--gsi <경로>` `--a13-super <경로>` `--inputs <폴더>` `--out <출력>` 으로 지정.
 
@@ -40,6 +40,11 @@
 
 ---
 
+> ### 빌드 산출물 vs. 외부 입력
+> - **`build_android16.py` 가 만드는 것**: `super-android16.img`, `misc-clear.img`
+> - **외부에서 가져오는 것**: LineageOS 20 `boot.img`, LineageOS 23.2 GSI, **순정 백업(본인 기기)**, 4 GiB GPT
+> - 아래에서 security/uboot/trust는 **안 건드리므로 복원 단계 없음** (순정 상태에서 시작해도 됨).
+
 ## 설치
 
 기기를 **MASKROM** 진입 → Loader 다운로드 → **RKDevTool → Advanced Function → Write by Address** 로
@@ -47,19 +52,16 @@
 
 | 순서 | LBA (HEX) | 내용 |
 |---:|---:|---|
-| 1 | `0x2000` | security (순정 복원) |
-| 2 | `0x4000` | uboot (순정 복원) |
-| 3 | `0x6000` | trust (순정 복원) |
-| 4 | `0x8000` | misc |
-| 5 | `0xC800` | boot (LineageOS 20 boot.img) |
-| 6 | `0x11C800` | cache |
-| 7 | `0x1DC800` | metadata |
-| 8 | `0x1E5000` | super (4 GiB, 빌드 결과물) |
-| 9 | `0x9E5000` | userdata (또는 erase) |
-| 10 | `0x1D1FFDF` | GPT secondary |
-| 11 | `0x0` | GPT primary |
+| 1 | `0x8000` | misc (빌드 산출물) |
+| 2 | `0xC800` | boot (LineageOS 20 boot.img) |
+| 3 | `0x11C800` | cache |
+| 4 | `0x1DC800` | metadata |
+| 5 | `0x1E5000` | super (4 GiB, 빌드 산출물) |
+| 6 | `0x9E5000` | userdata (erase 권장) |
+| 7 | `0x1D1FFDF` | GPT secondary |
+| 8 | `0x0` | GPT primary |
 
-**순서**: 1~3(부트로더 복원) → 4~9(데이터) → 10→11(GPT 마지막).
+**순서**: 데이터 먼저 → **GPT 마지막**.
 
 > - 위 LBA는 **작성자 기기 기준 예시**입니다. **본인 기기의 순정 GPT/parameter 덤프**에서
 >   각 파티션의 시작 LBA/크기를 확인해 사용하세요.

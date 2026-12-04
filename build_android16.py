@@ -182,8 +182,13 @@ def main() -> int:
             print(f"  {name} ok ({exp:,} bytes)")
 
         print()
+        # misc-clear.img (4 MiB zeros) — 부팅 제어 초기화
+        misc = out.parent / "misc-clear.img"
+        misc.write_bytes(b"\0" * (4 * 1024 * 1024))
+
         print("DONE:", out)
         print("sha256:", sha256(out))
+        print("misc-clear:", misc)
         return 0
     finally:
         if not args.keep_work:
