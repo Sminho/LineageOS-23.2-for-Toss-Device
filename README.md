@@ -13,7 +13,8 @@
 
 1. **LineageOS 20 (Android 13) 파일** — `boot.img`, `super.img`
    → 출처: [DC Inside 게시글](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=39&exception_mode=recommend&page=1)
-2. **LineageOS 23.2 GSI** — MisterZtr의 `LineageOS-23.2-*-GAPPS-EXT4-GSI` (Android 16)
+2. **LineageOS 23.2 GSI** — [MisterZtr의 `LineageOS-23.2-*-GAPPS-EXT4-GSI` (Android 16)](https://github.com/MisterZtr/LineageOS_gsi/releases)
+   → 작성자는 `LineageOS-23.2-20260524-GAPPS-EXT4-GSI.7z` 사용 (최신 GAPPS EXT4 버전도 가능)
 3. **순정 백업** — 본인 기기에서 덤프한 이미지
 
 ---
