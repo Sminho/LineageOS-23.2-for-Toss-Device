@@ -14,24 +14,26 @@
 1. **LineageOS 20 (Android 13) 파일** — `boot.img`, `super.img`
    → 출처: [DC Inside 게시글](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=39&exception_mode=recommend&page=1)
 2. **LineageOS 23.2 GSI** — [MisterZtr의 `LineageOS-23.2-*-GAPPS-EXT4-GSI` (Android 16)](https://github.com/MisterZtr/LineageOS_gsi/releases)
-   → 작성자는 `LineageOS-23.2-20260524-GAPPS-EXT4-GSI.7z` 사용 (최신 GAPPS EXT4 버전도 가능)
 3. **순정 백업** — 본인 기기에서 덤프한 이미지
 
 ---
 
 ## 빌드 (super 이미지 제작)
 
-이 저장소의 `build_android16.py` 가 기존 LineageOS 20의 vendor/odm을 재사용해
-4 GiB super 이미지를 만듭니다.
+1. `inputs/` 폴더에 준비물을 넣는다:
+   ```
+   inputs/
+   ├── <Android 16 GSI>.img      # LineageOS 23.2 GAPPS EXT4 GSI
+   └── <LineageOS 20 super.img>  # 안드로이드 13 super (예: super.img)
+   ```
+2. 실행만 한다:
+   ```bash
+   python build_android16.py
+   ```
 
-```bash
-python build_android16.py \
-  --gsi LineageOS-23.2-*-GAPPS-EXT4-GSI.img \
-  --a13-super LineageOS20/super.img
-```
-
-- 결과물: `super-android16.img` (4 GiB) = Android 16 system + Android 13 vendor/odm
+- 결과물: `output/super-android16.img` (4 GiB) = Android 16 system + Android 13 vendor/odm
 - 필요 도구: `lpmake`, `lpunpack`, `debugfs`, `e2fsck`
+- 폴더를 바꾸고 싶으면 `--gsi <경로>` `--a13-super <경로>` `--inputs <폴더>` `--out <출력>` 으로 지정.
 
 > system(GSI) 크기가 2 GiB super를 넘으므로 **super를 2 GiB → 4 GiB로 확장**합니다.
 > 이때 userdata 시작 위치와 GPT를 함께 재계산해야 합니다.
