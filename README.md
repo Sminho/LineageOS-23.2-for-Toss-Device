@@ -15,6 +15,10 @@
    → 출처: [DC Inside 게시글](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=39&exception_mode=recommend&page=1)
 2. **LineageOS 23.2 GSI** — [MisterZtr의 `LineageOS-23.2-*-GAPPS-EXT4-GSI` (Android 16)](https://github.com/MisterZtr/LineageOS_gsi/releases)
 3. **순정 백업** — 본인 기기에서 덤프한 이미지
+4. **RKDevTool v2.96** — `RKDevTool_Release_v2.96` (다운로드 후 아무 폴더에 압축 해제, `RKDevTool.exe` 실행;
+   예시 경로 `C:\toss\RKDevTool_Release_v2.96\` — 본인 설치 위치에 맞게 조정. **v2.96 필수**, v3.37은 2 GiB 이미지를 거부)
+5. **DriverAssitant v5.14** — `DriverAssitant_v5.14.zip` (압축 해제 후 `DriverInstall.exe`를 **관리자 권한 실행** →
+   `Install Driver`, Rockusb/rockusb 드라이버 설치; 기본 `Downloads` 등 아무 곳에 받아도 됨)
 
 ---
 
