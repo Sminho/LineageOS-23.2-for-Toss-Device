@@ -55,7 +55,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--gsi", required=True, help="Android 16 GSI system.img (GAPPS EXT4)")
     ap.add_argument("--a13-super", required=True, help="LineageOS 20(Android 13) super.img")
-    ap.add_argument("--fstab", default="patches/fstab.rk30board", help="vendor fstab 패치 파일")
+    ap.add_argument("--fstab", default="fstab.rk30board", help="vendor fstab 패치 파일")
     ap.add_argument("--out", default="super-android16.img", help="출력 super 이미지")
     ap.add_argument("--work", default=".build-work", help="작업 디렉터리")
     ap.add_argument("--lpmake", default="lpmake")
