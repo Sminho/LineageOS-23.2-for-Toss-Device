@@ -39,39 +39,46 @@
 - 필요 도구: `lpmake`, `lpunpack`, `debugfs`, `e2fsck`
 - 폴더를 바꾸고 싶으면 `--gsi <경로>` `--a13-super <경로>` `--inputs <폴더>` `--out <출력>` 으로 지정.
 
-> system(GSI) 크기가 2 GiB super를 넘으므로 **super를 2 GiB → 4 GiB로 확장**합니다.
-> 이때 userdata 시작 위치와 GPT를 함께 재계산해야 합니다.
+system(GSI) 크기가 2 GiB super를 넘으므로 **super를 2 GiB → 4 GiB로 확장**하고, userdata 시작 위치와 GPT를 함께 재계산합니다.
 
 ---
 
-> ### 빌드 산출물 vs. 외부 입력
-> - **`build_android16.py` 가 만드는 것**: `super-android16.img`, `misc-clear.img`
-> - **`build_gpt.py` 가 만드는 것**: `gpt-primary-4g.bin`, `gpt-secondary-4g.bin` (순정 GPT + 4 GiB 확장, CRC 자동 계산)
-> - **외부에서 가져오는 것**: LineageOS 20 `boot.img`, LineageOS 23.2 GSI, **순정 백업(본인 기기)**
-> - 아래에서 security/uboot/trust는 **안 건드리므로 복원 단계 없음** (순정 상태에서 시작해도 됨).
+## 파일 목록
+
+### 결과물 (스크립트로 만듦)
+
+- `super-android16.img` (4 GiB) — `build_android16.py`
+- `misc-clear.img` — `build_android16.py`
+- `gpt-primary-4g.bin`, `gpt-secondary-4g.bin` — `build_gpt.py` (순정 GPT 덤프 + 4 GiB 확장, CRC 자동 계산)
+
+### 추가로 필요한 파일 (스크립트가 만들지 않음)
+
+- **LineageOS 23.2 GSI** (`<Android 16 GSI>.img`) — 빌드할 때만 사용
+- **LineageOS 20 `super.img`** — 빌드할 때만 사용
+- **LineageOS 20 `boot.img`** — 설치할 때 사용 (Magisk 포함)
+
+security/uboot/trust는 건드리지 않으므로, 순정 상태 기기에서 시작하면 됩니다.
 
 ## 설치
 
 기기를 **MASKROM** 진입 → Loader 다운로드 → **RKDevTool → Advanced Function → Write by Address** 로
-아래 순서대로 기록합니다.
+아래 파일만 기록하고, 나머지는 지우기만 합니다.
 
-| 순서 | LBA (HEX) | 내용 |
-|---:|---:|---|
-| 1 | `0x8000` | misc (빌드 산출물) |
-| 2 | `0xC800` | boot (LineageOS 20 boot.img) |
-| 3 | `0x11C800` | cache |
-| 4 | `0x1DC800` | metadata |
-| 5 | `0x1E5000` | super (4 GiB, 빌드 산출물) |
-| 6 | `0x9E5000` | userdata (erase 권장) |
-| 7 | `0x1D1FFDF` | GPT secondary |
-| 8 | `0x0` | GPT primary |
+| 순서 | LBA (HEX) | 할 일 | 파일 |
+|---:|---|---|---|
+| 1 | `0x8000` | 쓰기 | `misc-clear.img` |
+| 2 | `0xC800` | 쓰기 | `boot.img` (LineageOS 20) |
+| 3 | `0x11C800` | 지우기 | cache (파일 없음) |
+| 4 | `0x1DC800` | 지우기 | metadata (파일 없음) |
+| 5 | `0x1E5000` | 쓰기 | `super-android16.img` |
+| 6 | `0x9E5000` | 지우기 | userdata (파일 없음, 첫 부팅 때 자동 포맷) |
+| 7 | `0x1D1FFDF` | 쓰기 | `gpt-secondary-4g.bin` |
+| 8 | `0x0` | 쓰기 | `gpt-primary-4g.bin` |
 
-**순서**: 데이터 먼저 → **GPT 마지막**.
+**순서**: 쓰기/지우기를 먼저 → **GPT 마지막** (secondary → primary).
 
-> - 위 LBA는 **작성자 기기 기준 예시**입니다. **본인 기기의 순정 GPT/parameter 덤프**에서
->   각 파티션의 시작 LBA/크기를 확인해 사용하세요.
-> - userdata는 `0x9E5000`부터 `0x133AFC0` 섹터를 erase 해도 됩니다(첫 부팅 때 자동 포맷).
-> - boot.img는 LineageOS 20의 것을 그대로 사용합니다(Magisk 포함).
+- 위 LBA는 작성자 기기 기준 예시입니다. 본인 기기의 순정 GPT/parameter 덤프에서 각 파티션 시작 LBA/크기를 확인하세요.
+- userdata는 `0x9E5000`부터 `0x133AFC0` 섹터를 지워도 됩니다 (첫 부팅 때 자동 포맷).
 
 완료 후 재부팅 → 첫 부팅 5~15분 → **Android 16 / LineageOS 23.2**.
 
