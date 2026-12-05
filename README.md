@@ -79,7 +79,15 @@
 
 ## 사후 (필요 시)
 
-- **블루투스 음악(A2DP)이 안 되면**: `a2dp_32bit_fix` Magisk 모듈 설치.
+- **블루투스 음악(A2DP)이 안 되면**: [`a2dp_32bit_fix` Magisk 모듈 설치](https://gall.dcinside.com/mgallery/board/view/?id=sunmitechnology&no=42)
+  (글에서 ZIP을 다운로드해 Magisk에서 설치하고 재부팅)
+
+- **기기가 느릴 때 (RAM 2GB)**: [`PLF Virtual RAM` Magisk 모듈 설치](modules/plf-virtual-ram.zip)
+  - RAM과 같은 크기(최대 약 1.5GB)의 디스크 스왑파일을 만들어, 기본 zram 스왑이 가득 찰 때 보조 메모리로 사용합니다.
+  - ⚠️ **저장 공간을 1.5GB 더 사용합니다.** 이 기기는 전체 16GB 중 앱을 안 깔아도 여유가 약 6GB뿐이라,
+    모듈이 `/data`에 최소 2.5GB 여유를 남기도록 크기를 자동 조절합니다. 앱 설치 공간이 줄어드는 점 유의하세요.
+  - 설치: Magisk 앱 → 모듈 → 저장소에서 설치 → `plf-virtual-ram.zip` 선택 후 재부팅.
+    삭제는 Magisk에서 모듈을 제거하고 재부팅하면 스왑파일도 함께 지워집니다.
 
 ---
 
