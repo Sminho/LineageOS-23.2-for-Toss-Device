@@ -62,23 +62,20 @@ security/uboot/trust는 건드리지 않으므로, 순정 상태 기기에서 �
 ## 설치
 
 기기를 **MASKROM** 진입 → Loader 다운로드 → **RKDevTool → Advanced Function → Write by Address** 로
-아래 파일만 기록하고, 나머지는 지우기만 합니다.
+아래 순서대로 기록합니다. cache/metadata는 건드리지 않습니다.
 
 | 순서 | LBA (HEX) | 할 일 | 파일 |
 |---:|---|---|---|
 | 1 | `0x8000` | 쓰기 | `misc-clear.img` |
 | 2 | `0xC800` | 쓰기 | `boot.img` (LineageOS 20) |
-| 3 | `0x11C800` | 지우기 | cache (파일 없음) |
-| 4 | `0x1DC800` | 지우기 | metadata (파일 없음) |
-| 5 | `0x1E5000` | 쓰기 | `super-android16.img` |
-| 6 | `0x9E5000` | 지우기 | userdata (파일 없음, 첫 부팅 때 자동 포맷) |
-| 7 | `0x1D1FFDF` | 쓰기 | `gpt-secondary-4g.bin` |
-| 8 | `0x0` | 쓰기 | `gpt-primary-4g.bin` |
+| 3 | `0x1E5000` | 쓰기 | `super-android16.img` |
+| 4 | `0x9E5000` | 지우기 | userdata — `0x9E5000`부터 `0x133AFC0` 섹터 (첫 부팅 때 자동 포맷) |
+| 5 | `0x1D1FFDF` | 쓰기 | `gpt-secondary-4g.bin` |
+| 6 | `0x0` | 쓰기 | `gpt-primary-4g.bin` |
 
 **순서**: 쓰기/지우기를 먼저 → **GPT 마지막** (secondary → primary).
 
 - 위 LBA는 작성자 기기 기준 예시입니다. 본인 기기의 순정 GPT/parameter 덤프에서 각 파티션 시작 LBA/크기를 확인하세요.
-- userdata는 `0x9E5000`부터 `0x133AFC0` 섹터를 지워도 됩니다 (첫 부팅 때 자동 포맷).
 
 완료 후 재부팅 → 첫 부팅 5~15분 → **Android 16 / LineageOS 23.2**.
 
