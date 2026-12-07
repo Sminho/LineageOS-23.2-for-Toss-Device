@@ -93,6 +93,22 @@ security/uboot/trust는 건드리지 않으므로, 순정 상태 기기에서 �
   - 설치: Magisk 앱 → 모듈 → 저장소에서 설치 → `plf-virtual-ram.zip` 선택 후 재부팅.
     삭제는 Magisk에서 모듈을 제거하고 재부팅하면 스왑파일도 함께 지워집니다.
 
+- **유튜브/Play 스토어에서 "Play 프로텍트 인증을 받지 않은 기기"가 뜨면**:
+  1. **GSF ID 등록**: 기기의 GSF ID(aid)를 확인합니다. 전화 앱이 있으면 `*#*#8255#*#*` 다이얼러의
+     GSERVICES 화면에서 보고, 없으면 루트 셸에서
+     `sqlite3 /data/user/0/com.google.android.gms/databases/gservices.db "select value from main where name='android_id';"`
+     로 십진수 값을 조회해 16진수 16자리로 바꿉니다 (설정의 Android ID와는 다른 값입니다).
+     [google.com/android/uncertified](https://www.google.com/android/uncertified/)에서 **기기에 로그인한 구글 계정**으로
+     로그인해 Android ID 칸에 등록한 뒤 재부팅합니다.
+  2. **그래도 안 되거나 재발하면 Play Integrity Fix**: Magisk 설정에서 **Zygisk를 먼저 켜고** 재부팅한 뒤,
+     [PlayIntegrityFork (osm0sis)](https://github.com/osm0sis/PlayIntegrityFork/releases) ZIP을 Magisk에서 설치하고 재부팅합니다.
+     모듈의 Action 버튼(autopif)으로 Pixel 지문을 갱신한 뒤 재부팅하면 인증을 통과하는 경우가 많습니다.
+     ([KOWX712 inject-s 포크](https://github.com/KOWX712/PlayIntegrityFix)도 같은 계열입니다.)
+  3. 설치 후에도 경고가 남으면 유튜브/Play 스토어 **캐시**를 지우고 재부팅해 재확인합니다.
+  - ⚠️ Google Play 서비스의 **데이터**를 지우면 GSF ID가 새로 발급돼 위 등록이 풀립니다. 캐시만 지우세요.
+  - ⚠️ autopif가 가져오는 Canary 지문에는 만료일(autopif 출력의 Estimated Expiry)이 있어, 경고가 재발하면
+    지문만 다시 갱신하면 됩니다. 매일 다시 등록하는 절차는 아닙니다.
+
 ---
 
 ## 참고
