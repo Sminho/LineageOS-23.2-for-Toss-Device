@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">하단 내비게이션 바 양끝에 볼륨 업/다운 버튼을 표시합니다. 화면 내용은 읽지 않습니다.</string>
+</resources>
